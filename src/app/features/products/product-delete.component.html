@@ -1,0 +1,36 @@
+<section class="page-shell narrow">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Produtos</p>
+      <h1>Excluir produto</h1>
+      <p class="muted">Confirmação visual sem remoção real na API.</p>
+    </div>
+    <a class="button ghost" routerLink="/products">Voltar</a>
+  </div>
+
+  @if (loading()) {
+    <div class="state">Carregando produto...</div>
+  } @else if (error()) {
+    <div class="state danger">{{ error() }}</div>
+  } @else if (product(); as item) {
+    <div class="delete-panel">
+      @if (deleted()) {
+        <p class="alert success">Exclusão simulada para o produto {{ item.title }}.</p>
+      } @else {
+        <p class="alert danger">Esta ação é apenas uma simulação de exclusão.</p>
+      }
+
+      <div class="delete-summary">
+        <span class="pill">{{ item.category.name }}</span>
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.description }}</p>
+        <strong>{{ item.price | currency:'BRL':'symbol':'1.2-2' }}</strong>
+      </div>
+
+      <div class="action-row right">
+        <a class="button ghost" routerLink="/products">Cancelar</a>
+        <button class="button danger" type="button" (click)="simulateDelete()" [disabled]="deleted()">Simular exclusão</button>
+      </div>
+    </div>
+  }
+</section>

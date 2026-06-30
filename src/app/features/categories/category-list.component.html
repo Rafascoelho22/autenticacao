@@ -1,0 +1,52 @@
+<section class="page-shell">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Categorias</p>
+      <h1>Organização do catálogo</h1>
+      <p class="muted">Filtre por nome ou slug para encontrar grupos de produtos.</p>
+    </div>
+    <a class="button primary" routerLink="/categories/new">Nova categoria</a>
+  </div>
+
+  <div class="filter-bar simple">
+    <label class="field compact">
+      <span>Pesquisar</span>
+      <input
+        type="search"
+        [value]="term()"
+        (input)="updateTerm($any($event.target).value)"
+        placeholder="Nome ou slug"
+      />
+    </label>
+  </div>
+
+  @if (loading()) {
+    <div class="state">Carregando categorias...</div>
+  } @else if (error()) {
+    <div class="state danger">{{ error() }}</div>
+  } @else {
+    <div class="result-row">
+      <strong>{{ filteredCategories().length }}</strong>
+      <span>registros encontrados</span>
+    </div>
+
+    <div class="category-grid">
+      @for (category of filteredCategories(); track category.id) {
+        <article class="category-card">
+          <img [src]="category.image || fallbackImage" [alt]="category.name" (error)="useFallback($event)" />
+          <div>
+            <span class="pill">ID {{ category.id }}</span>
+            <h2>{{ category.name }}</h2>
+            <p>{{ category.slug || 'sem-slug' }}</p>
+            <div class="action-row">
+              <a class="button small" [routerLink]="['/categories', category.id, 'edit']">Editar</a>
+              <a class="button small danger" [routerLink]="['/categories', category.id, 'delete']">Excluir</a>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="state">Nenhuma categoria encontrada com o filtro atual.</div>
+      }
+    </div>
+  }
+</section>

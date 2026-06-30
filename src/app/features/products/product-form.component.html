@@ -1,0 +1,63 @@
+<section class="page-shell narrow">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Produtos</p>
+      <h1>{{ isEditing ? 'Editar produto' : 'Novo produto' }}</h1>
+      <p class="muted">Tela de prototipagem para simular manutenção de registros.</p>
+    </div>
+    <a class="button ghost" routerLink="/products">Voltar</a>
+  </div>
+
+  @if (loading()) {
+    <div class="state">Carregando produto...</div>
+  } @else {
+    <form class="form-surface wide" [formGroup]="form" (ngSubmit)="submit()">
+      @if (error()) {
+        <p class="alert danger">{{ error() }}</p>
+      }
+
+      @if (notice()) {
+        <p class="alert success">{{ notice() }}</p>
+      }
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Título</span>
+          <input type="text" formControlName="title" />
+        </label>
+
+        <label class="field">
+          <span>Preço</span>
+          <input type="number" min="1" formControlName="price" />
+        </label>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span>Categoria</span>
+          <select formControlName="categoryId">
+            <option value="">Selecione</option>
+            @for (category of categories(); track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Imagem</span>
+          <input type="url" formControlName="image" />
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Descrição</span>
+        <textarea rows="5" formControlName="description"></textarea>
+      </label>
+
+      <div class="action-row right">
+        <a class="button ghost" routerLink="/products">Cancelar</a>
+        <button class="button primary" type="submit">{{ isEditing ? 'Salvar simulação' : 'Simular cadastro' }}</button>
+      </div>
+    </form>
+  }
+</section>

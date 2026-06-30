@@ -1,0 +1,39 @@
+<section class="page-shell narrow">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Categorias</p>
+      <h1>{{ isEditing ? 'Editar categoria' : 'Nova categoria' }}</h1>
+      <p class="muted">Tela de prototipagem para simular manutenção de registros.</p>
+    </div>
+    <a class="button ghost" routerLink="/categories">Voltar</a>
+  </div>
+
+  @if (loading()) {
+    <div class="state">Carregando categoria...</div>
+  } @else {
+    <form class="form-surface wide" [formGroup]="form" (ngSubmit)="submit()">
+      @if (error()) {
+        <p class="alert danger">{{ error() }}</p>
+      }
+
+      @if (notice()) {
+        <p class="alert success">{{ notice() }}</p>
+      }
+
+      <label class="field">
+        <span>Nome</span>
+        <input type="text" formControlName="name" />
+      </label>
+
+      <label class="field">
+        <span>Imagem</span>
+        <input type="url" formControlName="image" />
+      </label>
+
+      <div class="action-row right">
+        <a class="button ghost" routerLink="/categories">Cancelar</a>
+        <button class="button primary" type="submit">{{ isEditing ? 'Salvar simulação' : 'Simular cadastro' }}</button>
+      </div>
+    </form>
+  }
+</section>

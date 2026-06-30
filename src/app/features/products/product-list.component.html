@@ -1,0 +1,90 @@
+<section class="page-shell">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Produtos</p>
+      <h1>Catálogo da loja</h1>
+      <p class="muted">Pesquise por título, descrição, categoria e faixa de preço.</p>
+    </div>
+    <a class="button primary" routerLink="/products/new">Novo produto</a>
+  </div>
+
+  <div class="filter-bar">
+    <label class="field compact">
+      <span>Pesquisar</span>
+      <input
+        type="search"
+        [value]="filters().term"
+        (input)="updateTextFilter('term', $any($event.target).value)"
+        placeholder="Nome ou descrição"
+      />
+    </label>
+
+    <label class="field compact">
+      <span>Categoria</span>
+      <select
+        [value]="filters().categoryId"
+        (change)="updateTextFilter('categoryId', $any($event.target).value)"
+      >
+        <option value="">Todas</option>
+        @for (category of categories(); track category.id) {
+          <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+    </label>
+
+    <label class="field compact">
+      <span>Preço mínimo</span>
+      <input
+        type="number"
+        min="0"
+        [value]="filters().minPrice ?? ''"
+        (input)="updateNumberFilter('minPrice', $any($event.target).value)"
+      />
+    </label>
+
+    <label class="field compact">
+      <span>Preço máximo</span>
+      <input
+        type="number"
+        min="0"
+        [value]="filters().maxPrice ?? ''"
+        (input)="updateNumberFilter('maxPrice', $any($event.target).value)"
+      />
+    </label>
+
+    <button class="button ghost" type="button" (click)="clearFilters()">Limpar</button>
+  </div>
+
+  @if (loading()) {
+    <div class="state">Carregando produtos...</div>
+  } @else if (error()) {
+    <div class="state danger">{{ error() }}</div>
+  } @else {
+    <div class="result-row">
+      <strong>{{ filteredProducts().length }}</strong>
+      <span>registros encontrados</span>
+    </div>
+
+    <div class="product-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <article class="product-card">
+          <img [src]="product.images[0] || fallbackImage" [alt]="product.title" (error)="useFallback($event)" />
+          <div class="product-card-body">
+            <span class="pill">{{ product.category.name }}</span>
+            <h2>{{ product.title }}</h2>
+            <p>{{ product.description }}</p>
+            <div class="card-bottom">
+              <strong>{{ product.price | currency:'BRL':'symbol':'1.2-2' }}</strong>
+              <div class="action-row">
+                <a class="button small" [routerLink]="['/products', product.id, 'edit']">Editar</a>
+                <a class="button small danger" [routerLink]="['/products', product.id, 'delete']">Excluir</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="state">Nenhum produto encontrado com os filtros atuais.</div>
+      }
+    </div>
+  }
+</section>

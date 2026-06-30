@@ -1,0 +1,38 @@
+<section class="page-shell narrow">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow">Categorias</p>
+      <h1>Excluir categoria</h1>
+      <p class="muted">Confirmação visual sem remoção real na API.</p>
+    </div>
+    <a class="button ghost" routerLink="/categories">Voltar</a>
+  </div>
+
+  @if (loading()) {
+    <div class="state">Carregando categoria...</div>
+  } @else if (error()) {
+    <div class="state danger">{{ error() }}</div>
+  } @else if (category(); as item) {
+    <div class="delete-panel">
+      @if (deleted()) {
+        <p class="alert success">Exclusão simulada para a categoria {{ item.name }}.</p>
+      } @else {
+        <p class="alert danger">Esta ação é apenas uma simulação de exclusão.</p>
+      }
+
+      <div class="category-card preview">
+        <img [src]="item.image || fallbackImage" [alt]="item.name" (error)="useFallback($event)" />
+        <div>
+          <span class="pill">ID {{ item.id }}</span>
+          <h2>{{ item.name }}</h2>
+          <p>{{ item.slug || 'sem-slug' }}</p>
+        </div>
+      </div>
+
+      <div class="action-row right">
+        <a class="button ghost" routerLink="/categories">Cancelar</a>
+        <button class="button danger" type="button" (click)="simulateDelete()" [disabled]="deleted()">Simular exclusão</button>
+      </div>
+    </div>
+  }
+</section>
